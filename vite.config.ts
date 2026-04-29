@@ -8,7 +8,11 @@ export default defineConfig(({mode}) => {
   return {
     plugins: [react(), tailwindcss()],
     define: {
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY || ''),
+      'process.env': env,
+    },
+    build: {
+      chunkSizeWarningLimit: 2000, // RAW_REPORTS 데이터로 인해 증가된 번들 크기 허용
     },
     resolve: {
       alias: {
